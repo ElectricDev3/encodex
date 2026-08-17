@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+:root {
+  --void: #0d0f14;
+  --void-2: #14171e;
+  --void-3: #1e222c;
+  --wire: #2a2f3b;
+  --paper: #ece6d6;
+  --amber: #ffb020;
+  --amber-dim: #8a5f18;
+  --cyan: #45e0c4;
+  --ink: #f2f4f8;
+  --ash: #8a93a6;
+  --alarm: #ff6459;
+
+  --font-mono: var(--font-plex-mono);
+  --font-sans: var(--font-plex-sans);
+}
+
+@theme inline {
+  --color-void: var(--void);
+  --color-void-2: var(--void-2);
+  --color-void-3: var(--void-3);
+  --color-wire: var(--wire);
+  --color-paper: var(--paper);
+  --color-amber: var(--amber);
+  --color-amber-dim: var(--amber-dim);
+  --color-cyan: var(--cyan);
+  --color-ink: var(--ink);
+  --color-ash: var(--ash);
+  --color-alarm: var(--alarm);
+  --font-mono: var(--font-plex-mono);
+  --font-sans: var(--font-plex-sans);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--void);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--amber);
+  color: var(--void);
+}
+
+textarea,
+input {
+  background: transparent;
+  color: inherit;
+}
+
+textarea:focus-visible,
+input:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+textarea::placeholder {
+  color: var(--ash);
+  opacity: 0.6;
+}
+
+/* Textura sutil de "tarjeta perforada" para paneles — puntos finos, casi invisibles */
+.punchtexture {
+  background-image: radial-gradient(var(--wire) 1px, transparent 1px);
+  background-size: 14px 14px;
+  background-position: -7px -7px;
+}
+
+@keyframes wire-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.wire-active {
+  animation: wire-flow 0.6s linear infinite;
+}
+
+@keyframes scan-once {
+  from {
+    transform: translateY(-100%);
+    opacity: 0.9;
+  }
+  to {
+    transform: translateY(2200%);
+    opacity: 0;
+  }
+}
+
+.scan-pulse {
+  animation: scan-once 0.5s ease-out;
+}
+
+@keyframes led-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.led-live {
+  animation: led-pulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wire-active,
+  .scan-pulse,
+  .led-live {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .punchtexture {
+    background-size: 10px 10px;
+  }
+}
